@@ -43,7 +43,7 @@ Known built-in agent secrets:
     flow-path: flows/issue-label-agent.ts
     default-agent: codex
     input-json: '{"repo":"${{ github.repository }}","issueNumber":"${{ github.event.issue.number }}","label":"auto-fix"}'
-    setup-command: pnpm add -g acpx @openai/codex
+    setup-command: npm install -g acpx @openai/codex
     github-token: ${{ github.token }}
     agent-auth-key: OPENAI_API_KEY
     agent-auth-value: ${{ secrets.OPENAI_API_KEY }}

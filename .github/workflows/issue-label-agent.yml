@@ -29,7 +29,7 @@ jobs:
           flow-path: flows/issue-label-agent.ts
           default-agent: gemini
           input-json: '{"repo":"${{ github.repository }}","issueNumber":"${{ github.event.issue.number }}","label":"auto-fix"}'
-          setup-command: pnpm add -g acpx @google/gemini-cli
+          setup-command: npm install -g acpx @google/gemini-cli
           github-token: ${{ github.token }}
           agent-auth-key: GEMINI_API_KEY
           agent-auth-value: ${{ secrets.GEMINI_API_KEY }}
