@@ -159,11 +159,15 @@ async function publishResult(
   }
 
   const branch = `acpx/{{flowName}}-issue-${issueNumber}`;
-  const defaultBranch = (await run("git", [
-    "symbolic-ref",
-    "refs/remotes/origin/HEAD",
-    "--short",
-  ])).replace(/^origin\//, "");
+  const defaultBranch = await run("gh", [
+    "repo",
+    "view",
+    repo,
+    "--json",
+    "defaultBranchRef",
+    "--jq",
+    ".defaultBranchRef.name",
+  ]);
 
   await run("git", ["config", "user.name", "github-actions[bot]"]);
   await run("git", [
