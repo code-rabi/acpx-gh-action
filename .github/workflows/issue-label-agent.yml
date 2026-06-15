@@ -1,0 +1,36 @@
+name: Gemini CLI - Auto Fix
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: issue-label-agent-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  run-flow:
+    if: contains(github.event.issue.labels.*.name, 'auto-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gemini CLI issue flow
+        uses: code-rabi/ghloop/.github/actions/run-acpx-flow@main
+        with:
+          flow-path: flows/issue-label-agent.ts
+          default-agent: gemini
+          input-json: '{"repo":"${{ github.repository }}","issueNumber":"${{ github.event.issue.number }}","label":"auto-fix"}'
+          setup-command: pnpm add -g acpx @google/gemini-cli
+          github-token: ${{ github.token }}
+          agent-auth-key: GEMINI_API_KEY
+          agent-auth-value: ${{ secrets.GEMINI_API_KEY }}
+          extra-env-json: '{}'
